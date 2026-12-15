@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Niveau 1 : FairFix · Hiba Dammak</title><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header><h1>Niveau 1 : FairFix</h1><a class="back" href="index.html">Retour à la carte</a></header><main>
+<h2>Contexte</h2>
+<p>Stage de première année au sein de FairFix, une entreprise de réparation et de maintenance informatique avec deux boutiques à Paris. Le gérant voulait moderniser les boutiques en automatisant certains équipements, pour gagner du temps et éviter les gaspillages d'énergie.</p>
+<h2>Besoin et solution</h2>
+<p>Centraliser sur une seule interface le contrôle de prises, rideaux, caméra et serrure. Choix : Home Assistant, une plateforme domotique open source, hébergée sur des Raspberry Pi 5.</p>
+<p class="ph">[Pourquoi Home Assistant plutôt qu'une autre solution ? Pourquoi trois Raspberry Pi ?]</p>
+<h2>Mise en œuvre</h2>
+<ol>
+<li>Assemblage de trois Raspberry Pi 5 : composants, boîtiers, cartes de stockage.</li>
+<li>Flashage de Home Assistant OS puis premier démarrage.</li>
+<li>Configuration réseau : connexion Wi-Fi, vérification des interfaces, test de connectivité, récupération de l'adresse IP, accès à l'interface depuis un ordinateur.</li>
+<li>Installation des modules Terminal &amp; SSH et HACS (boutique d'intégrations communautaires).</li>
+<li>Intégration des équipements : cinq prises Meross (via HACS), rideaux Somfy TaHoma, caméra EZVIZ, serrure IMA Protect.</li>
+<li>Création des automatisations : par exemple, allumage des prises le matin et extinction le soir.</li>
+<li>Regroupement de tous les équipements sur un tableau de bord unique.</li>
+</ol>
+<div class="shot">[Capture : tableau de bord Home Assistant, sans informations sensibles]</div>
+<div class="shot">[Capture : exemple d'automatisation]</div>
+<h2>Difficultés et boss de niveau</h2>
+<div class="boss">Au démarrage : « Supervisor Disconnected », interface Observer inaccessible, services qui ne démarrent pas, accès SSH en échec. Plusieurs phases de diagnostic ont été nécessaires. <span class="ph">[Décris ce que tu as testé et ce qui a débloqué la situation.]</span></div>
+<p style="margin-top:.8rem">Autre difficulté : certains équipements, comme les prises Meross, n'étaient pas compatibles de base. Il a fallu chercher et installer une intégration communautaire via HACS.</p>
+<h2>Tests et validation</h2>
+<p class="ph">[Comment as-tu vérifié que les automatisations se déclenchent aux bonnes heures ? Résultat obtenu.]</p>
+<h2>Limites et améliorations possibles</h2>
+<p class="ph">[Par exemple : sauvegarde de la configuration, adresse IP fixe, sécurisation des accès.]</p>
+<h2>Équipement</h2>
+<ul class="items"><li>Raspberry Pi 5</li><li>Home Assistant OS</li><li>HACS</li><li>SSH</li><li>Meross</li><li>Somfy TaHoma</li><li>EZVIZ</li><li>IMA Protect</li></ul>
+<h2>Compétences du référentiel</h2>
+<p class="ph">[À compléter avec ton référentiel officiel.]</p>
+<p style="margin-top:1rem"><strong>Avant de publier :</strong> floute les adresses IP, QR codes, numéros de série et surtout les identifiants écrits sur les boîtiers, et demande l'accord de ton ancien tuteur.</p>
+<h2>Rapport de stage</h2><p>Le rapport complet de ce stage est disponible en PDF.</p><a class="btn" href="Doc/rapport-stage-fairfix.pdf">Télécharger le rapport de stage (PDF)</a></main></div></body></html>
