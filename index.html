@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiba Dammak · Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Hiba Dammak, BTS SIO option SISR, présenté comme un jeu vidéo : niveaux de stage, inventaire de compétences, veille sur la réalité augmentée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b1236;--panel:#241a47;--cream:#fff3d6;--gold:#ffcf4a;--cyan:#5ff0e0;--pink:#ff6f91;--ground:#0f3d3e;
+  --px:"Press Start 2P","Courier New",monospace;--txt:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--night);color:var(--cream);font:400 1.05rem/1.6 var(--txt)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+.sky{background:linear-gradient(#1b1236 0,#3a1d62 35%,#9c3d76 62%,#ff7a59 85%,#ffcf6b 100%)}
+
+/* écran titre */
+#title{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;text-align:center;padding:2rem 1rem;position:relative;overflow:hidden}
+#title::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--ground);
+  clip-path:polygon(0 40%,8% 40%,8% 20%,20% 20%,20% 45%,34% 45%,34% 10%,48% 10%,48% 35%,62% 35%,62% 25%,78% 25%,78% 50%,90% 50%,90% 30%,100% 30%,100% 100%,0 100%)}
+#title>*{position:relative;z-index:1}
+#title h1{font:400 clamp(1.5rem,6.5vw,3.6rem)/1.3 var(--px);color:var(--gold);text-shadow:4px 4px 0 #7a2f6b,8px 8px 0 #000}
+#title .sub{font-family:var(--px);font-size:clamp(.6rem,1.8vw,.9rem);line-height:1.8;color:var(--cream)}
+#title .tag{max-width:36ch;color:var(--cream)}
+.start{font-family:var(--px);font-size:.85rem;background:var(--gold);color:#2a1700;border:0;padding:1rem 1.6rem;box-shadow:0 6px 0 #8a5a00,0 0 0 4px #000;margin-bottom:6px}
+.start:hover{background:var(--cyan);box-shadow:0 6px 0 #1b8c84,0 0 0 4px #000}
+.start:active{transform:translateY(4px);box-shadow:0 2px 0 #8a5a00,0 0 0 4px #000}
+.hint{font-family:var(--px);font-size:.55rem;color:var(--cream);opacity:.85}
+.blink{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* carte du monde */
+#world{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:1rem}
+.hud{width:100%;max-width:1000px;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font-family:var(--px);font-size:.6rem;line-height:1.8;padding:.8rem 1rem;background:var(--panel);border:4px solid var(--cream);box-shadow:0 0 0 4px #000;margin-bottom:1.2rem}
+.hud b{color:var(--gold);font-weight:400}
+.hud .all{color:var(--cyan)}
+.map{position:relative;width:100%;max-width:1000px;aspect-ratio:16/9;border:4px solid var(--cream);box-shadow:0 0 0 4px #000;overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(2px 2px at 12% 10%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 33% 18%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 58% 8%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 81% 15%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 92% 6%,#fff 50%,transparent 51%)}
+.sun{position:absolute;right:9%;top:46%;width:11%;aspect-ratio:1;background:#ffe08a;box-shadow:0 0 0 6px #ffcf4a55}
+.ground{position:absolute;left:0;right:0;bottom:0;height:20%;background:var(--ground);
+  clip-path:polygon(0 35%,10% 35%,10% 15%,24% 15%,24% 40%,40% 40%,40% 10%,55% 10%,55% 30%,70% 30%,70% 20%,86% 20%,86% 45%,100% 45%,100% 100%,0 100%)}
+.cable{position:absolute;inset:0;width:100%;height:100%}
+.cable polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cable .base{stroke:#06232b;stroke-width:9}
+.cable .wire{stroke:var(--cyan);stroke-width:4}
+.cable .pkt{stroke:#fff;stroke-width:4;stroke-dasharray:2 38;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.pm{display:none}
+
+.node{position:absolute;left:var(--dx);top:var(--dy);transform:translate(-50%,-50%);background:none;border:0;padding:0;z-index:2;text-align:center}
+.pip{display:grid;place-items:center;width:52px;height:52px;background:var(--gold);color:#2a1700;font-family:var(--px);font-size:.7rem;border:4px solid #000;box-shadow:0 5px 0 #8a5a00,inset 0 0 0 3px var(--cream)}
+.node:hover .pip{background:var(--cyan);box-shadow:0 5px 0 #1b8c84,inset 0 0 0 3px var(--cream)}
+.node.done .pip{background:var(--cyan);box-shadow:0 5px 0 #1b8c84,inset 0 0 0 3px var(--cream)}
+.lbl{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:9.5rem;font-family:var(--px);font-size:.5rem;line-height:1.7;color:var(--cream);text-shadow:2px 2px 0 #000}
+#avatar{position:absolute;width:30px;height:38px;transform:translate(-50%,-100%);z-index:3;pointer-events:none;transition:left .75s steps(10),top .75s steps(10)}
+.help{margin-top:1rem;font-family:var(--px);font-size:.55rem;line-height:1.9;text-align:center;max-width:60ch}
+
+/* boîte de dialogue */
+dialog{margin:auto;width:min(720px,94vw);max-height:88vh;padding:0;background:var(--night);color:var(--cream);border:4px solid var(--cream);box-shadow:0 0 0 4px #000,10px 10px 0 4px #0008;overflow:auto}
+dialog::backdrop{background:#0a0619cc}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--gold);color:#2a1700;padding:.9rem 1.2rem;position:sticky;top:0}
+.bar h2{font:400 .8rem/1.6 var(--px)}
+.close{font-family:var(--px);font-size:.6rem;background:#2a1700;color:var(--gold);border:0;padding:.6rem .8rem;white-space:nowrap}
+.close:hover{background:var(--pink);color:#2a1700}
+.body{padding:1.3rem 1.4rem 1.8rem}
+.body h3{font:400 .7rem/1.7 var(--px);color:var(--cyan);margin:1.4rem 0 .5rem}
+.body h3:first-child{margin-top:0}
+.body p,.body li{max-width:66ch}
+.body p+p{margin-top:.7rem}
+.body ul{padding-left:1.2rem}
+.body li{margin:.25rem 0}
+.items{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.items li{margin:0;padding:.35rem .7rem;border:2px solid var(--cream);background:var(--panel);font-size:.95rem}
+.ph{color:var(--gold)}
+.boss{border:2px dashed var(--pink);padding:.8rem 1rem;margin-top:.5rem;background:#ff6f9114}
+.btn{display:inline-block;margin-top:1rem;font-family:var(--px);font-size:.6rem;line-height:1.6;color:#2a1700;background:var(--cyan);text-decoration:none;padding:.8rem 1rem;box-shadow:0 4px 0 #1b8c84,0 0 0 3px #000}
+.btn:hover{background:var(--gold);box-shadow:0 4px 0 #8a5a00,0 0 0 3px #000}
+.body a:not(.btn){color:var(--cyan)}
+
+@media (max-width:700px){
+  .map{aspect-ratio:9/15}
+  .node{left:var(--mx);top:var(--my)}
+  .pd{display:none}.pm{display:block}
+  .sun{top:56%;width:20%}
+  .ground{height:12%}
+}
+@media (prefers-reduced-motion:reduce){.blink,.cable .pkt{animation:none}#avatar{transition:none}}
+</style>
+</head>
+<body>
+
+<main id="title" class="sky">
+  <h1>Hiba<br>Dammak</h1>
+  <p class="sub">BTS SIO option SISR<br>Une aventure dans les systèmes et les réseaux</p>
+  <p class="tag">Pars à la découverte de mes stages, de mes projets et de ma veille sur la réalité augmentée.</p>
+  <button class="start" id="go">Commencer l'aventure</button>
+  <p class="hint"><span class="blink">Appuie sur Entrée</span></p>
+  <noscript><p>Ce portfolio demande JavaScript pour afficher la carte.</p></noscript>
+</main>
+
+<main id="world" class="sky" hidden>
+  <div class="hud">
+    <span>Joueuse : <b>Hiba Dammak</b></span>
+    <span>Niveau : <b>BTS SIO SISR, 2e année</b></span>
+    <span id="count">Zones visitées : <b>0/6</b></span>
+  </div>
+  <div class="map" id="map">
+    <div class="sun"></div><div class="ground"></div>
+    <svg class="cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="pd"><polyline class="base" points="8,68 24,32 40,68 57,32 74,68 91,32"/><polyline class="wire" points="8,68 24,32 40,68 57,32 74,68 91,32"/><polyline class="pkt" points="8,68 24,32 40,68 57,32 74,68 91,32"/></g>
+      <g class="pm"><polyline class="base" points="30,8 70,24 30,40 70,56 30,72 70,88"/><polyline class="wire" points="30,8 70,24 30,40 70,56 30,72 70,88"/><polyline class="pkt" points="30,8 70,24 30,40 70,56 30,72 70,88"/></g>
+    </svg>
+
+    <button class="node" data-id="fiche" data-title="Fiche de joueuse" style="--dx:8%;--dy:68%;--mx:30%;--my:8%"><span class="pip">P1</span><span class="lbl">Fiche de joueuse</span></button>
+    <button class="node" data-id="n1" data-title="Niveau 1 : FairFix" style="--dx:24%;--dy:32%;--mx:70%;--my:24%"><span class="pip">1</span><span class="lbl">Niveau 1<br>FairFix</span></button>
+    <button class="node" data-id="n2" data-title="Niveau 2 : la mairie" style="--dx:40%;--dy:68%;--mx:30%;--my:40%"><span class="pip">2</span><span class="lbl">Niveau 2<br>La mairie</span></button>
+    <button class="node" data-id="n3" data-title="Niveau 3 : projet de cours" style="--dx:57%;--dy:32%;--mx:70%;--my:56%"><span class="pip">3</span><span class="lbl">Niveau 3<br>Projet de cours</span></button>
+    <button class="node" data-id="veille" data-title="La tour de veille" style="--dx:74%;--dy:68%;--mx:30%;--my:72%"><span class="pip">AR</span><span class="lbl">Tour de veille<br>Réalité augmentée</span></button>
+    <button class="node" data-id="save" data-title="Point de sauvegarde" style="--dx:91%;--dy:32%;--mx:70%;--my:88%"><span class="pip">&#9733;</span><span class="lbl">Sauvegarde<br>Contact</span></button>
+
+    <svg id="avatar" viewBox="0 0 8 10" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="0" width="4" height="1" fill="#2b1b0e"/><rect x="1" y="1" width="6" height="1" fill="#2b1b0e"/>
+      <rect x="1" y="2" width="1" height="2" fill="#2b1b0e"/><rect x="6" y="2" width="1" height="2" fill="#2b1b0e"/><rect x="2" y="2" width="4" height="2" fill="#f2b88c"/>
+      <rect x="2" y="4" width="4" height="3" fill="#5ff0e0"/><rect x="1" y="5" width="1" height="2" fill="#f2b88c"/><rect x="6" y="5" width="1" height="2" fill="#f2b88c"/>
+      <rect x="2" y="7" width="2" height="2" fill="#2b2b5e"/><rect x="4" y="7" width="2" height="2" fill="#2b2b5e"/>
+      <rect x="2" y="9" width="2" height="1" fill="#ff6f91"/><rect x="4" y="9" width="2" height="1" fill="#ff6f91"/>
+    </svg>
+  </div>
+  <p class="help">Clique sur une étape : ma joueuse s'y rend et la zone s'ouvre. Chaque câble transporte les données d'un niveau au suivant.</p>
+</main>
+
+<dialog id="panel" aria-labelledby="ptitle">
+  <div class="bar"><h2 id="ptitle"></h2><form method="dialog"><button class="close">Retour à la carte</button></form></div>
+  <div class="body" id="pbody"></div>
+</dialog>
+
+<template id="t-fiche">
+  <h3>Classe</h3>
+  <p>Étudiante en BTS SIO option SISR, 2e année.</p>
+  <p class="ph">[Deux ou trois phrases : ton parcours, pourquoi SISR, ce qui te plaît dans les systèmes et les réseaux.]</p>
+  <h3>Parcours</h3>
+  <ul><li>BTS SIO option SISR · <span class="ph">[années] · [établissement]</span></li><li class="ph">[Diplôme précédent · années · établissement]</li></ul>
+  <h3>Inventaire</h3>
+  <ul class="items"><li>Active Directory</li><li>GLPI</li><li>Windows</li><li>Linux</li><li>Raspberry Pi</li><li>Home Assistant</li><li>SSH</li><li>Configuration réseau</li><li>Diagnostic matériel</li><li>Support utilisateurs</li></ul>
+  <p class="ph" style="margin-top:.6rem">[Ajuste cette liste à tes vraies compétences.]</p>
+  <a class="btn" href="Doc/cv.pdf">Ouvrir mon CV</a>
+</template>
+
+<template id="t-n1">
+  <h3>Mission</h3>
+  <p>Moderniser deux boutiques de réparation informatique à Paris avec Home Assistant, pour automatiser des équipements, gagner du temps et éviter les gaspillages d'énergie.</p>
+  <h3>Ce que j'ai fait</h3>
+  <ul>
+    <li>Assemblé trois Raspberry Pi 5 et installé Home Assistant OS</li>
+    <li>Configuré le réseau (Wi-Fi, adresse IP, terminal) et l'accès SSH</li>
+    <li>Intégré prises Meross, rideaux Somfy TaHoma, caméra EZVIZ et serrure IMA Protect</li>
+    <li>Créé des automatisations horaires et un tableau de bord unique</li>
+  </ul>
+  <h3>Boss de fin de niveau</h3>
+  <div class="boss">Supervisor Disconnected : interface Observer inaccessible, services qui ne démarrent pas, accès SSH en échec. Vaincu par plusieurs phases de diagnostic.</div>
+  <h3>Équipement</h3>
+  <ul class="items"><li>Raspberry Pi 5</li><li>Home Assistant</li><li>HACS</li><li>SSH</li><li>Réseau</li></ul>
+  <a class="btn" href="projet-home-assistant.html">Voir la documentation technique</a>
+</template>
+
+<template id="t-n2">
+  <h3>Mission</h3>
+  <p>Assurer le support informatique des agents de la ville : mairie, écoles, crèches, pôles sociaux. Les demandes arrivent sous forme de tickets dans GLPI.</p>
+  <h3>Ce que je fais</h3>
+  <ul>
+    <li>Lire le ticket, puis diagnostiquer à distance quand c'est possible</li>
+    <li>Me déplacer sur site pour les problèmes de matériel, de réseau, d'écran ou de câblage</li>
+    <li>Prendre la main à distance sur les postes Dell de la ville, identifiés par leur nom</li>
+    <li>Utiliser l'Active Directory pour traiter les incidents <span class="ph">[comptes, groupes, postes : à préciser]</span></li>
+  </ul>
+  <h3>Boss de fin de niveau</h3>
+  <div class="boss ph">[Un incident complet, du ticket à la clôture : symptôme, diagnostic, solution.]</div>
+  <h3>Équipement</h3>
+  <ul class="items"><li>GLPI</li><li>Active Directory</li><li>Prise en main à distance</li><li>Diagnostic réseau</li></ul>
+  <p class="ph" style="margin-top:.6rem">Niveau en cours : cette fiche se complète au fil du stage.</p>
+  <a class="btn" href="projet-glpi-ad.html">Voir la documentation technique</a>
+</template>
+
+<template id="t-n3">
+  <h3>Mission</h3>
+  <p class="ph">[Contexte et besoin du projet de cours en deux ou trois phrases.]</p>
+  <h3>Ce que j'ai fait</h3>
+  <ul class="ph"><li>[Étape 1]</li><li>[Étape 2]</li><li>[Étape 3]</li></ul>
+  <h3>Équipement</h3>
+  <ul class="items ph"><li>[Techno 1]</li><li>[Techno 2]</li></ul>
+  <a class="btn" href="projet-cours.html">Voir la documentation technique</a>
+</template>
+
+<template id="t-veille">
+  <h3>Sujet</h3>
+  <p>La réalité augmentée dans les jeux vidéo, vue par une technicienne en systèmes et réseaux : quelle infrastructure ces jeux demandent, et quels risques ils posent pour la sécurité et la vie privée des joueurs.</p>
+  <p class="ph">[Ta problématique en une phrase.]</p>
+  <h3>Outils de veille</h3>
+  <p class="ph">[Flux RSS, alertes, newsletters, sites suivis.]</p>
+  <h3>Dernières synthèses</h3>
+  <ul class="ph"><li>[Date] · [Titre] · [Source]</li><li>[Date] · [Titre] · [Source]</li></ul>
+  <a class="btn" href="veille.html">Voir toute ma veille</a>
+</template>
+
+<template id="t-save">
+  <h3>Sauvegarder la progression</h3>
+  <p>Je cherche <span class="ph">[une alternance, un poste, une poursuite d'études]</span> à partir de <span class="ph">[date]</span>.</p>
+  <p><a href="mailto:hibadammak769@gmail.com">hibadammak769@gmail.com</a></p>
+  <h3>Tableau de synthèse</h3>
+  <p>Le document officiel qui relie chacune de mes réalisations aux compétences du référentiel.</p>
+  <a class="btn" href="Doc/tableau-synthese.pdf">Ouvrir le tableau de synthèse</a>
+</template>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var title = document.getElementById('title'), world = document.getElementById('world');
+  var map = document.getElementById('map'), av = document.getElementById('avatar');
+  var dlg = document.getElementById('panel'), nodes = [].slice.call(document.querySelectorAll('.node'));
+  var seen = {}, current = nodes[0], busy = false;
+
+  function place(n){
+    var m = map.getBoundingClientRect(), r = n.querySelector('.pip').getBoundingClientRect();
+    av.style.left = ((r.left + r.width / 2 - m.left) / m.width * 100) + '%';
+    av.style.top = 'calc(' + ((r.top + 6 - m.top) / m.height * 100) + '%)';
+  }
+  function start(){
+    title.hidden = true; world.hidden = false;
+    av.style.transition = 'none'; place(current);
+    requestAnimationFrame(function(){ av.style.transition = ''; });
+    nodes[0].focus();
+  }
+  function open(n){
+    if (busy) return; busy = true; current = n; place(n);
+    setTimeout(function(){
+      document.getElementById('ptitle').textContent = n.dataset.title;
+      document.getElementById('pbody').innerHTML = document.getElementById('t-' + n.dataset.id).innerHTML;
+      dlg.showModal(); dlg.scrollTop = 0;
+      n.classList.add('done'); seen[n.dataset.id] = 1;
+      var k = Object.keys(seen).length, c = document.getElementById('count');
+      c.innerHTML = 'Zones visitées : <b' + (k === 6 ? ' class="all"' : '') + '>' + k + '/6</b>';
+      busy = false;
+    }, reduce ? 0 : 800);
+  }
+  document.getElementById('go').addEventListener('click', start);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !title.hidden && e.target.id !== 'go') start(); });
+  nodes.forEach(function(n){ n.addEventListener('click', function(){ open(n); }); });
+  dlg.addEventListener('close', function(){ current.focus(); });
+  addEventListener('resize', function(){
+    if (world.hidden) return;
+    av.style.transition = 'none'; place(current);
+    requestAnimationFrame(function(){ av.style.transition = ''; });
+  });
+})();
+</script>
+</body>
+</html>
