@@ -1,16 +1,346 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La tour de veille · Hiba Dammak</title><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header><h1>La tour de veille</h1><a class="back" href="index.html">Retour à la carte</a></header><main>
-<h2>Sujet</h2>
-<p>La réalité augmentée dans les jeux vidéo, vue par une technicienne en systèmes et réseaux.</p>
-<p class="ph">[Ta problématique en une phrase, par exemple : quelles infrastructures réseau et serveurs permettent aux jeux en réalité augmentée de fonctionner, et quels risques posent-ils pour la sécurité et la vie privée ?]</p>
-<h2>Pourquoi ce sujet</h2><p class="ph">[Ton lien personnel avec le sujet et son intérêt pour SISR.]</p>
-<h2>Mes outils de veille</h2>
-<ul class="items"><li class="ph">[Flux RSS]</li><li class="ph">[Alertes]</li><li class="ph">[Newsletters]</li><li class="ph">[Sites suivis]</li></ul>
-<h2>Mes synthèses</h2>
-<table>
-<tr><th>Date</th><th>Titre et source</th><th>Ce que j'en retiens</th></tr>
-<tr class="ph"><td>[Date]</td><td>[Titre · source]</td><td>[Idée principale et lien avec l'infrastructure ou la sécurité]</td></tr>
-<tr class="ph"><td>[Date]</td><td>[Titre · source]</td><td>[Idée principale]</td></tr>
-<tr class="ph"><td>[Date]</td><td>[Titre · source]</td><td>[Idée principale]</td></tr>
-</table>
-<h2>Conclusion</h2><p class="ph">[Ce que cette veille change pour ton métier de technicienne SISR.]</p>
-</main></div></body></html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille technologique - Hiba Dammak</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night: #1b1236;
+  --panel: #241a47;
+  --cream: #fff3d6;
+  --gold: #ffcf4a;
+  --cyan: #5ff0e0;
+  --pink: #ff6f91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+header {
+  padding: 3rem 1.2rem;
+  text-align: center;
+  background: linear-gradient(
+    #1b1236,
+    #3a1d62 55%,
+    #9c3d76
+  );
+  border-bottom: 5px solid var(--cyan);
+}
+
+h1 {
+  font: clamp(1.1rem, 4vw, 2rem)/1.6 "Press Start 2P", monospace;
+  color: var(--gold);
+  text-shadow: 3px 3px #000;
+}
+
+header p {
+  max-width: 760px;
+  margin: auto;
+}
+
+main {
+  width: min(920px, 92%);
+  margin: 2rem auto 4rem;
+}
+
+a {
+  color: var(--cyan);
+}
+
+.back {
+  display: inline-block;
+  padding: .65rem .9rem;
+  background: var(--gold);
+  color: #2a1700;
+  text-decoration: none;
+  font-family: "Press Start 2P", monospace;
+  font-size: .58rem;
+  box-shadow: 0 4px #8a5a00;
+}
+
+section {
+  background: var(--panel);
+  border: 3px solid var(--cream);
+  box-shadow: 6px 6px #0008;
+  padding: 1.3rem;
+  margin: 1.5rem 0;
+}
+
+h2 {
+  font: .85rem/1.7 "Press Start 2P", monospace;
+  color: var(--cyan);
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  color: var(--gold);
+  margin: 1.2rem 0 .4rem;
+}
+
+.meta {
+  color: #ffd98a;
+  font-weight: bold;
+}
+
+ul {
+  padding-left: 1.3rem;
+}
+
+li {
+  margin: .35rem 0;
+}
+
+.note {
+  border-left: 4px solid var(--pink);
+  padding: .7rem 1rem;
+  background: #ff6f9114;
+  margin-top: 1rem;
+}
+
+footer {
+  text-align: center;
+  color: #d7cbea;
+  padding: 1rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TOUR DE VEILLE</h1>
+  <p>Réalité augmentée dans les jeux vidéo</p>
+</header>
+
+<main>
+
+<nav>
+  <a class="back" href="index.html">← Retour au portfolio</a>
+</nav>
+
+<section>
+  <h2>MA DÉMARCHE DE VEILLE</h2>
+
+  <p><strong>Sujet :</strong> La réalité augmentée dans les jeux vidéo.</p>
+
+  <p>
+    <strong>Problématique :</strong>
+    Comment la réalité augmentée transforme-t-elle l'expérience
+    des joueurs et quelles innovations technologiques permettent
+    son développement dans l'industrie du jeu vidéo ?
+  </p>
+
+  <h3>Outils utilisés</h3>
+
+  <ul>
+    <li>
+      <strong>Google Alerts :</strong>
+      suivi de mots-clés liés à la réalité augmentée et aux jeux vidéo,
+      avec réception d'alertes sur les nouveaux contenus.
+    </li>
+
+    <li>
+      <strong>YouTube :</strong>
+      consultation de vidéos, de démonstrations et de présentations
+      consacrées aux nouvelles technologies.
+    </li>
+  </ul>
+
+  <h3>Thématiques suivies</h3>
+
+  <ul>
+    <li>Les jeux mobiles en réalité augmentée.</li>
+    <li>Les innovations de Pokémon GO.</li>
+    <li>Apple Vision Pro et Meta Quest 3.</li>
+    <li>Les technologies de suivi spatial et de cartographie 3D.</li>
+    <li>Les limites techniques de la réalité augmentée.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>DOSSIER 01 - POKÉMON GO</h2>
+
+  <p class="meta">
+    Date indiquée dans ma veille : novembre 2024.
+    Sources : The Verge et Numerama.
+  </p>
+
+  <p>
+    Pokémon GO, lancé en 2016, est un exemple majeur de réalité
+    augmentée sur smartphone. Le jeu permet de faire apparaître
+    des Pokémon dans l'environnement réel grâce à la caméra
+    du téléphone.
+  </p>
+
+  <h3>Innovations étudiées</h3>
+
+  <ul>
+    <li>
+      <strong>Cartographie AR :</strong>
+      représentation de l'environnement réel.
+    </li>
+    <li>
+      <strong>Occlusion :</strong>
+      un élément virtuel peut être masqué par un objet réel.
+    </li>
+    <li>
+      <strong>Multijoueur AR :</strong>
+      plusieurs joueurs peuvent partager une expérience virtuelle.
+    </li>
+  </ul>
+
+  <h3>Autres exemples</h3>
+
+  <p>
+    Ingress, The Walking Dead: Our World et
+    Harry Potter: Wizards Unite utilisent également
+    des éléments du monde réel dans leurs mécaniques de jeu.
+  </p>
+</section>
+
+<section>
+  <h2>DOSSIER 02 - APPLE VISION PRO</h2>
+
+  <p class="meta">
+    Période indiquée : juin 2024 à février 2025.
+    Sources : Apple Developer et 9to5Mac.
+  </p>
+
+  <p>
+    Ce dossier s'intéresse au spatial computing et aux possibilités
+    d'interaction entre l'utilisateur, son environnement et des
+    contenus numériques en trois dimensions.
+  </p>
+
+  <h3>Innovations étudiées</h3>
+
+  <ul>
+    <li>
+      <strong>visionOS :</strong>
+      système d'exploitation spatial d'Apple.
+    </li>
+    <li>
+      <strong>Suivi du regard et des mains :</strong>
+      interactions sans contrôleurs traditionnels.
+    </li>
+    <li>
+      <strong>Passthrough :</strong>
+      affichage de l'environnement réel avec des éléments numériques.
+    </li>
+    <li>
+      <strong>Audio spatial :</strong>
+      son adapté à l'environnement de l'utilisateur.
+    </li>
+  </ul>
+
+  <h3>Conséquences pour les jeux vidéo</h3>
+
+  <p>
+    Ces possibilités ouvrent la voie à des expériences où les
+    objets virtuels prennent place dans l'espace physique du joueur.
+  </p>
+</section>
+
+<section>
+  <h2>DOSSIER 03 - META QUEST 3</h2>
+
+  <p class="meta">
+    Période indiquée : octobre 2023 à 2025.
+    Sources : UploadVR et Meta Developer Blog.
+  </p>
+
+  <p>
+    Le Meta Quest 3 est étudié pour ses fonctions de réalité mixte,
+    qui combinent la perception de l'environnement réel et
+    l'ajout d'éléments virtuels.
+  </p>
+
+  <h3>Innovations étudiées</h3>
+
+  <ul>
+    <li>
+      <strong>Passthrough couleur :</strong>
+      visualisation de la pièce autour de l'utilisateur.
+    </li>
+    <li>
+      <strong>Depth API :</strong>
+      prise en compte de la profondeur et de la géométrie de l'espace.
+    </li>
+    <li>
+      <strong>Scene Understanding :</strong>
+      identification des surfaces pour y placer des objets virtuels.
+    </li>
+  </ul>
+
+  <h3>Exemples de jeux</h3>
+
+  <ul>
+    <li><strong>BAM :</strong> combats de robots dans l'espace réel.</li>
+    <li><strong>Spatial Ops :</strong> jeu de tir utilisant l'environnement physique.</li>
+    <li><strong>Demeo :</strong> jeu de plateau virtuel posé sur une table réelle.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>LES LIMITES TECHNIQUES</h2>
+
+  <p>
+    Plusieurs défis peuvent freiner le développement de la réalité
+    augmentée dans les jeux vidéo :
+  </p>
+
+  <ul>
+    <li><strong>Autonomie :</strong> consommation énergétique importante.</li>
+    <li><strong>Champ de vision :</strong> zone d'affichage parfois limitée.</li>
+    <li><strong>Motion sickness :</strong> inconfort lié au décalage entre mouvement et affichage.</li>
+    <li><strong>Tracking :</strong> suivi perturbé selon la luminosité ou l'environnement.</li>
+    <li><strong>Coût de développement :</strong> compétences et optimisations spécifiques nécessaires.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>BILAN DE MA VEILLE</h2>
+
+  <p>
+    Mes recherches montrent que la réalité augmentée ne se limite
+    plus aux jeux sur smartphone. Les casques et les technologies
+    de compréhension de l'environnement permettent d'imaginer
+    des expériences plus interactives.
+  </p>
+
+  <p>
+    Cependant, l'autonomie, le confort, la précision du suivi
+    et le coût restent des enjeux importants pour rendre
+    ces expériences accessibles et agréables.
+  </p>
+</section>
+
+<nav>
+  <a class="back" href="index.html">← Retour au portfolio</a>
+</nav>
+
+</main>
+
+<footer>
+  Hiba Dammak · BTS SIO option SISR
+</footer>
+
+</body>
+</html>
